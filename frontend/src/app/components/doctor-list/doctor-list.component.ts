@@ -2,6 +2,8 @@ import {Component, OnInit} from '@angular/core';
 import {Doctor} from '../../models/models';
 import {DoctorService} from '../../services/doctor.service';
 import {CommonModule} from '@angular/common';
+import {Router} from '@angular/router';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-doctor-list',
@@ -10,27 +12,24 @@ import {CommonModule} from '@angular/common';
   template: `
     <h2>Médecins disponibles</h2>
     <ul>
-      @for (d of doctors; track d.id; let i = $index) {
-        <li (click)="select(d)">
-          {{ i + 1 }}. {{ d.fullName }} — {{ d.specialty.name }}
-        </li>
-      }
-      @empty {
+      @for (d of doctors$ | async; track d.id) {
+        <li (click)="select(d)">{{ d.fullName }} — {{ d.specialty.name }}</li>
+      } @empty {
         <li>Aucun médecin disponible</li>
       }
     </ul>
   `
 })
 export class DoctorListComponent implements OnInit {
+  doctors$!: Observable<Doctor[]>;
 
-  doctors: Doctor[] = [];
+  constructor(private svc: DoctorService, private router: Router) { }
 
-  constructor(private svc: DoctorService) {}
+  ngOnInit() {
+    this.doctors$ = this.svc.listOfDoctors();
+  }
 
-  ngOnInit() { this.svc.listOfDoctors().subscribe(d => {
-    this.doctors = d;
-    console.log(this.doctors);
-  }); }
-
-  select(d: Doctor) { /* TODO: route vers slots du médecin */ }
+  select(d: Doctor) {
+    this.router.navigate(['/doctors', d.id, 'slots']);
+  }
 }

@@ -4,7 +4,7 @@ import {DoctorListComponent} from './components/doctor-list/doctor-list.componen
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DoctorListComponent],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
