@@ -23,5 +23,9 @@ public class Timeslot {
     private LocalDateTime endAt;
 
     @Enumerated(EnumType.STRING) private Status status = Status.AVAILABLE;
+
+    private String reservedByName;
+
+    private String reservedByEmail;
 }
 
