@@ -1,5 +1,5 @@
-import {Component, OnInit} from '@angular/core';
-import {AsyncPipe, DatePipe, NgClass} from '@angular/common';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {AsyncPipe, DatePipe} from '@angular/common';
 import {ActivatedRoute} from '@angular/router';
 import {Timeslot} from '../../models/models';
 import {TimeslotService} from '../../services/timeslot.service';
@@ -54,7 +54,7 @@ export class TimeslotListComponent implements OnInit {
   patientName = '';
   patientEmail = '';
 
-  constructor(private route: ActivatedRoute, private svc: TimeslotService) {}
+  constructor(private route: ActivatedRoute, private svc: TimeslotService, private cdrf: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.doctorId = Number(this.route.snapshot.paramMap.get('id'));
@@ -67,7 +67,7 @@ export class TimeslotListComponent implements OnInit {
     if (!this.selected) return;
     this.svc.book(this.doctorId, this.selected.id, { patientName: this.patientName, patientEmail: this.patientEmail })
       .subscribe({
-        next: () => { alert('Réservation confirmée'); this.ngOnInit(); this.selected = undefined; },
+        next: () => { alert('Réservation confirmée'); this.ngOnInit(); this.selected = undefined; this.cdrf.detectChanges();},
         error: (err) => { alert(err?.error || 'Erreur de réservation'); }
       });
   }
