@@ -11,4 +11,9 @@ export class TimeslotService {
   listOfTimeslots(doctorId: number) {
     return this.http.get<Timeslot[]>(`/api/doctors/${doctorId}/slots?status=AVAILABLE`);
   }
+
+  book(doctorId: number, slotId: number, payload: {patientName: string; patientEmail: string}) {
+    return this.http.post(`/api/doctors/${doctorId}/slots/${slotId}/book`, payload);
+  }
+
 }
